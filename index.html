@@ -1,0 +1,576 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="es"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;¡Aprende Balonmano! - PWA Interactiva&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="theme-color" content="#FF6B35"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkFwcmVuZGUgQmFsb25tYW5vIEluZm9ncmFmaWEiLAogICJzaG9ydF9uYW1lIjogIkJhbG9ubWFubyIsCiAgInN0YXJ0X3VybCI6ICIuIiwKICAmYmFja2dyb3VuZF9jb2xvciI6ICIjRkZGOUYwIiwKICAidGhlbWVfY29sb3IiOiAiI0ZGNkIzNSIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDt1dGY4LDxzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgNTEyIDUxMic+PGNpcmNsZSBjeD0nMjU2JyBjeT0nMjU2JyByPScyNDAnIGZpbGw9JyNGRjZCMzUnLz48dGV4dCB4PSc1MCUnIHk9JzU1JScgZm9udC1zaXplPScxOTAnIGZvbnQtZmFtaWx5PSdzYW5zLXNlcmlmJyBkeT0nLjNlbScgdGV4dC1hbmNob3I9J21pZGRsZSc+8fireO9PC90ZXh0Pjwvc3ZnPiIsCiAgICAgIClzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0KICBdCn0="&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&amp;family=Nunito:wght@400;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* --- CONFIGURACIÓN Y PALETA DE COLORES --- */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--naranja: #FF6B35;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--amarillo: #FFD60A;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--azul: #1B74E4;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--verde: #2ECC71;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--rojo: #E74C3C;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--fondo: #FFF9F0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--texto: #2B2D42;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>html {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>scroll-behavior: smooth;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--fondo);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--texto);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: 'Nunito', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow-x: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1, h2, h3, h4 {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: 'Baloo 2', cursive;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 800;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* --- ANIMACIONES CSS NATIVAS --- */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@keyframes bounce {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>0%, 100% { transform: translateY(0); }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>50% { transform: translateY(-12px); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>@keyframes wiggle {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>0%, 100% { transform: rotate(0deg); }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>25% { transform: rotate(-4deg); }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>75% { transform: rotate(4deg); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.anim-bounce { animation: bounce 3s infinite ease-in-out; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.anim-wiggle { animation: wiggle 2s infinite ease-in-out; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* --- EFECTO 1: HOLOGRAPHIC CARD (Card Central) --- */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.holographic-card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--naranja);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 2.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 10px 0 #C4491A;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 3rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.3s ease, box-shadow 0.3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.holographic-card::before {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>content: "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 0; left: 0; right: 0; bottom: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-size: 200% 200%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-position: 0% 0%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: -1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: opacity 0.5s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.holographic-card:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: scale(1.03);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 30px rgba(255, 107, 53, 0.6);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.holographic-card:hover::before {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>opacity: 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-position: 100% 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* --- EFECTO 3: EXPLOSIVE TEXT EFFECT (Letras de GOL) --- */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.explosive-container {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.explosive-letter {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 6rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 800;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-shadow: 4px 4px 0px var(--azul);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: default;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.explosive-letter:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: scale(1.4) rotate(15deg);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--amarillo);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* --- EFECTO 2: LIQUID MORPH (Botón de Instalación) --- */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.liquid-morph-btn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--amarillo);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--texto) !important;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 3px solid var(--texto);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.6rem 2rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: all 0.4s ease;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: 44px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.liquid-morph-btn::before {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>content: '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 50%; left: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 150%; height: 150%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: conic-gradient(from 0deg, var(--amarillo), var(--naranja), var(--azul), var(--amarillo));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translate(-50%, -50%) scale(0);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.5s ease;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: -1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 40%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.liquid-morph-btn:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: rotate(3deg) scale(1.05);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: white !important;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 8px 15px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.liquid-morph-btn:hover::before {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translate(-50%, -50%) scale(1) rotate(360deg);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* --- ESTILOS ADICIONALES DE LA INFOGRAFÍA --- */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.hero-section {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--amarillo);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 4rem 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 8px solid var(--naranja);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.badge-deporte {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--naranja);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.4rem 1.2rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 50px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.2rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.burbuja-guia {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: white;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 4px solid var(--azul);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 25px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 2rem auto;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 750px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 8px 0 var(--azul);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-dato {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 4px solid var(--texto);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 8px 0 var(--texto);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.2s ease, box-shadow 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-dato:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translateY(-6px) scale(1.02);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 14px 0 var(--texto);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.step-item {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-left: 8px solid var(--verde);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 1.2rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 4px 6px rgba(0,0,0,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.step-item:hover { transform: translateX(8px); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.step-num {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--verde);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 40px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 40px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-right: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-shrink: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-portero {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: #E3F2FD;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 4px dashed var(--azul);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 25px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 2rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn-opcion {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: white;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 3px solid var(--azul);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: left;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: 44px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: all 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn-opcion:hover { background-color: #F0F7FF; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn-opcion.correct { background-color: var(--verde) !important; color: white !important; border-color: #1E8449 !important; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn-opcion.wrong { background-color: var(--rojo) !important; color: white !important; border-color: #A93226 !important; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>#pwa-banner {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>bottom: 0; left: 0; right: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--azul);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 1000;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 -4px 15px rgba(0,0,0,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translateY(120px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.4s ease-out;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>#pwa-banner.show { transform: translateY(0); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.fuentes-academicas {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: #212529;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-top: 1px solid #3d4146;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.85rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #a8aeb4;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.fuentes-academicas a {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--amarillo);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.fuentes-academicas a:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: underline;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (prefers-reduced-motion: reduce) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.anim-bounce, .anim-wiggle, .card-dato:hover, .step-item:hover, .holographic-card:hover, .explosive-letter:hover {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>animation: none !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>transform: none !important;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;header class="hero-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="badge-deporte"&gt;🤾 ¡Deporte Olímpico de Equipo!&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1 class="display-3 mt-2 mb-3"&gt;¡Aprende Balonmano!&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="lead fw-bold"&gt;Tu pasaporte interactivo para convertirte en una estrella del juego&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="fs-1 anim-bounce mt-3" aria-hidden="true"&gt;🦁🏀&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;main class="container my-5"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section aria-label="Introducción de Leo el León"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="burbuja-guia d-flex align-items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fs-1 anim-wiggle" aria-hidden="true"&gt;🦁&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 class="h4 mb-1"&gt;¡Hola, soy Leo!&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="mb-0 text-muted fw-bold"&gt;¿Sabías que el balonmano moderno se juega de forma súper veloz y nació en Europa a finales del siglo XIX? ¡Vamos juntos a explorar sus secretos!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section aria-label="Objetivo del Juego" class="my-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="holographic-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="h2"&gt;La Gran Regla de Oro ✨&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="fs-4 mb-2"&gt;El objetivo principal de todo el partido es muy simple:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="explosive-container" aria-label="¡GOL!"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="explosive-letter"&gt;¡&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="explosive-letter"&gt;G&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="explosive-letter"&gt;O&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="explosive-letter"&gt;L&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="explosive-letter"&gt;!&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="mb-0 fs-5 fw-bold mt-2"&gt;¡Debes conseguir que el balón cruce completamente la línea de la portería rival lanzando con tus manos!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="my-5" aria-label="Datos clave del balonmano"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 class="text-center mb-4 h1"&gt;📊 4 Datos Fundamentales&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="row g-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="col-md-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-dato"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 class="h4 text-primary"&gt;👥 7 Campeones en Pista&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="mb-0 text-muted"&gt;Cada equipo compite con 7 jugadores en total: ¡6 jugadores distribuidos en el campo y 1 portero protegiendo los tres palos!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="col-md-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-dato"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 class="h4" style="color: var(--naranja);"&gt;⏱️ Dos Tiempos de Acción&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="mb-0 text-muted"&gt;Un partido oficial dura 60 minutos, divididos perfectamente en dos tiempos de 30 minutos con un descanso intermedio.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="col-md-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-dato"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 class="h4 text-success"&gt;👟 Máximo 3 Pasos&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="mb-0 text-muted"&gt;Puedes correr llevando el balón en las manos, pero ¡ojo!, solo puedes dar un máximo de 3 pasos seguidos antes de pasar o botar.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="col-md-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-dato"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 class="h4 text-danger"&gt;🏆 ¡El Reinado del Barça!&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="mb-0 text-muted"&gt;El FC Barcelona es considerado el club más exitoso e histórico del mundo entero, ¡atesorando seis prestigiosas Copas de Europa!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="my-5" aria-label="Técnicas esenciales de lanzamiento"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 class="h1 mb-4"&gt;🔥 Los 3 Pasos estratégicos para el Tiro&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="step-item d-flex align-items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="step-num"&gt;1&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fw-bold"&gt;Tiro en Apoyo: Mantén por lo menos un pie firme sobre el suelo para camuflar la dirección de tu lanzamiento hacia los lados.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="step-item d-flex align-items-center" style="border-left-color: var(--amarillo);"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="step-num" style="background-color: var(--amarillo); color: var(--texto);"&gt;2&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fw-bold"&gt;Tiro desde la Cadera: Oculta la trayectoria del balón soltándolo desde abajo para tomar desprevenidos a los defensas.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="step-item d-flex align-items-center" style="border-left-color: var(--rojo);"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="step-num" style="background-color: var(--rojo);"&gt;3&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fw-bold"&gt;Tiro en Suspensión: Realiza tus pasos reglamentarios y elévate con potencia por encima de los defensas buscando el arco en la caída.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="my-5" aria-label="Estructura espacial de la pista"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 class="h1 text-center mb-2"&gt;🏟️ La Pista de Juego&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="text-center text-muted fw-bold mb-4"&gt;Un gran rectángulo de 40 metros de largo por 20 metros de ancho.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="text-center p-3 bg-white border border-4 border-dark rounded-4 shadow-sm mx-auto" style="max-width: 650px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="100%" height="auto" role="img" aria-label="Esquema del terreno de juego donde se detalla el área técnica de 6 metros y el punto de penalti a los 7 metros"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;rect width="400" height="200" fill="#2ECC71"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;rect x="5" y="5" width="390" height="190" fill="none" stroke="white" stroke-width="3"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;line x1="200" y1="5" x2="200" y2="195" stroke="white" stroke-width="3"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;circle cx="200" cy="100" r="20" fill="none" stroke="white" stroke-width="2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;path d="M 5,35 A 65,65 0 0,1 5,165 Z" fill="#3498DB" opacity="0.5" stroke="white" stroke-width="3"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;path d="M 395,35 A 65,65 0 0,0 395,165 Z" fill="#3498DB" opacity="0.5" stroke="white" stroke-width="3"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;line x1="70" y1="95" x2="70" y2="105" stroke="white" stroke-width="3"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;line x1="330" y1="95" x2="330" y2="105" stroke="white" stroke-width="3"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;rect x="0" y="80" width="5" height="40" fill="white" stroke="black"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;rect x="395" y="80" width="5" height="40" fill="white" stroke="black"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;text x="30" y="105" fill="white" font-family="sans-serif" font-size="11" font-weight="bold"&gt;Área 6m&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;text x="345" y="105" fill="white" font-family="sans-serif" font-size="11" font-weight="bold"&gt;Área 6m&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;text x="85" y="104" fill="white" font-family="sans-serif" font-size="9"&gt;Línea 7m&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;text x="200" y="25" fill="white" font-family="sans-serif" font-size="12" text-anchor="middle" font-weight="bold"&gt;Línea Central&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="my-5" aria-label="Perfil del arquero"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card-portero d-md-flex align-items-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="display-1 text-center mb-3 mb-md-0" aria-hidden="true"&gt;🧤&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 class="h3 text-primary"&gt;El Portero: La Muralla del Equipo&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="mb-0 text-muted fw-bold"&gt;¡Es una pieza clave para la defensa! Debe ser extremadamente rápido, ágil y poseer excelentes reflejos. Su misión más difícil y espectacular es plantarse firme para tapar los lanzamientos de penalti desde la línea de 7 metros.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="my-5" aria-label="Cuestionario interactivo"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="p-4 bg-white border border-4 border-dark rounded-4 shadow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="h1 text-center mb-2"&gt;🧠 ¡Súper Desafío de Balonmano!&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="text-center text-muted fw-bold mb-4"&gt;Demuestra tus conocimientos respondiendo la pregunta en pantalla&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="quiz-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="mb-3 font-weight-bold fs-4" id="quiz-pregunta"&gt;Cargando desafío...&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="quiz-opciones"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="quiz-feedback" class="mt-3 fw-bold fs-4 text-center" aria-live="polite"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;footer class="bg-dark text-white text-center pt-4 border-top border-5" style="border-color: var(--naranja);"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="container mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="mb-1 fs-5"&gt;Creado por: &lt;strong&gt;Amelia Mendoza Melgarejo&lt;/strong&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="mb-2 small text-muted"&gt;Diseño de Material Educativo e Infografías • 2026&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="mb-0" style="color: var(--amarillo);"&gt;¡Juega limpio, muévete y diviértete con tus amigos! 🤾‍♀️🌟&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="fuentes-academicas py-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="container text-start text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="d-block mb-1 fw-bold text-uppercase tracking-wider" style="font-size: 0.75rem; color: #ced4da;"&gt;Fuentes Informativas y Bibliográficas:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="mb-0 small px-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>• Reporte Histórico y Técnico de Balonmano: &lt;a href="https://storm.genie.stanford.edu/article/1594149" target="_blank" rel="noopener"&gt;Stanford University Open Virtual Assistant Lab (STORM)&lt;/a&gt;.&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>• Contenido de Iniciación Deportiva y Gráficos: Diario &lt;em&gt;EL MUNDO&lt;/em&gt; (Coordinación de F.A. Anguis y Textos de Carolina G. Miranda).</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="pwa-banner" aria-live="assertive"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="fw-bold me-2"&gt;¿Quieres usar esta app en el colegio sin internet? 🚀&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="btn-instalar" class="liquid-morph-btn"&gt;¡Instalar en tu Pantalla!&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- BANCO DE PREGUNTAS ROTATIVAS ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const preguntas = [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>p: "¿Cuál es la principal meta que se busca lograr en el juego?",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>o: ["Correr picando la pelota", "Anotar goles en el arco contrario", "Tirar el balón muy lejos", "Patear el balón fuerte"],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>c: 1</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>p: "¿Cuántos jugadores de un mismo equipo entran a la cancha?",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>o: ["5 jugadores", "11 jugadores", "7 jugadores", "9 jugadores"],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>c: 2</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>p: "¿Cuál es la distancia fijada para realizar el tiro de penalti?",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>o: ["Línea de 6 metros", "Línea de 7 metros", "Línea central", "Línea de 3 metros"],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>c: 1</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>p: "¿Qué club ostenta la mayor cantidad de Copas de Europa?",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>o: ["Real Madrid", "Paris Saint-Germain", "FC Barcelona", "Milán Handball"],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>c: 2</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let preguntaActualIndex = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function cargarPregunta() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const q = preguntas[preguntaActualIndex];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("quiz-pregunta").innerText = q.p;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const contenedorOpciones = document.getElementById("quiz-opciones");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>contenedorOpciones.innerHTML = "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("quiz-feedback").innerText = "";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>q.o.forEach((opcion, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const boton = document.createElement("button");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>boton.className = "btn-opcion";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>boton.innerText = opcion;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>boton.onclick = () =&gt; verificarRespuesta(index, q.c);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>contenedorOpciones.appendChild(boton);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function verificarRespuesta(seleccionado, correcto) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const botones = document.querySelectorAll(".btn-opcion");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>botones.forEach((b) =&gt; b.disabled = true);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (seleccionado === correcto) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>botones[seleccionado].classList.add("correct");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById("quiz-feedback").innerHTML = "&lt;span style='color: var(--verde);'&gt;¡Increíble! ¡Respuesta Correcta! 🌟🦁&lt;/span&gt;";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>botones[seleccionado].classList.add("wrong");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>botones[correcto].classList.add("correct");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById("quiz-feedback").innerHTML = "&lt;span style='color: var(--rojo);'&gt;¡Estuviste cerca! Sigue aprendiendo 🏆&lt;/span&gt;";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>preguntaActualIndex = (preguntaActualIndex + 1) % preguntas.length;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cargarPregunta();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}, 3500);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.onload = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cargarPregunta();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- CAPTURA DE PROMPT DE INSTALACIÓN PWA ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let deferredPrompt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const banner = document.getElementById('pwa-banner');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const btnInstalar = document.getElementById('btn-instalar');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.addEventListener('beforeinstallprompt', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>deferredPrompt = e;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>banner.classList.add('show');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>btnInstalar.addEventListener('click', async () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (deferredPrompt) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>deferredPrompt.prompt();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const { outcome } = await deferredPrompt.userChoice;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.log(`Elección del usuario: ${outcome}`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>deferredPrompt = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>banner.classList.remove('show');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- CÓDIGO DEL SERVICE WORKER VÍA BLOB URL ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const swCode = `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const CACHE_NAME = 'balonmano-kids-v3';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>self.addEventListener('install', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>e.waitUntil(</p>
+<p class="p1"><span class="Apple-converted-space">          </span>caches.open(CACHE_NAME).then((cache) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return cache.addAll(['./', document.location.href]);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}).catch(() =&gt; console.log('Activo offline'))</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>self.addEventListener('fetch', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>e.respondWith(</p>
+<p class="p1"><span class="Apple-converted-space">          </span>caches.match(e.request).then((res) =&gt; res || fetch(e.request))</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if ('serviceWorker' in navigator) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const blob = new Blob([swCode], { type: 'application/javascript' });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const swUrl = URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>navigator.serviceWorker.register(swUrl)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.then(() =&gt; console.log('PWA lista para operar de forma autónoma con referencias integradas.'))</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.catch((err) =&gt; console.error('Error PWA: ', err));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
